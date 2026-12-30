@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wemlp"
+version = "2.0.0"
+description = "Simulation set-up and star-network surrogate for one floating 15 MW turbine with a variable mooring system"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "Amar Mondschein"}]
+dependencies = ["numpy>=2.0", "scipy>=1.14", "torch>=2.4", "pyyaml", "fatpack==0.7.8", "moorpy==1.2.1"]
+
+[project.optional-dependencies]
+raft = ["OpenRAFT==2.0.4"]
+openfast = ["rosco==2.10.4"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["wemlp"]
+
+[tool.setuptools.package-data]
+wemlp = ["config.yml", "weights/*/*.pt"]
