@@ -240,8 +240,9 @@ def raft_module():
     import types
     if "wisdem" not in sys.modules:
         spec = importlib.util.find_spec("wisdem")
-        sys.modules["wisdem"] = types.ModuleType("wisdem")
-        sys.modules["wisdem"].__path__ = list(spec.submodule_search_locations)
+        if spec is not None and spec.submodule_search_locations is not None:
+            sys.modules["wisdem"] = types.ModuleType("wisdem")
+            sys.modules["wisdem"].__path__ = list(spec.submodule_search_locations)
     import raft
     import raft.raft_fowt as rf
     from raft.helpers import rotationMatrix
